@@ -21,7 +21,7 @@ My main areas of interest are:
 -  **Linux & Networking**
 -  **Ethical Hacking**
 
-I enjoy learning through **hands-on projects, security labs, CTFs, and experimentation**.  
+I enjoy learning through **hands on projects, security labs, CTFs, and experimentation**.  
 Currently, I'm focused on improving my development skills while building a strong foundation in cybersecurity.
 
 
