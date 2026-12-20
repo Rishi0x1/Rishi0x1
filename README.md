@@ -1,5 +1,8 @@
 <!-- Profile Header -->
-<h1 align="center">Hi, I'm Rishi Kumar Sah</h1>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/network-still.svg">
+  <img src="./assets/network.svg" width="100%" alt="Hi, I'm Rishi Kumar Sah (@Rishi0x1)">
+</picture>
 
 <p align="center">
   <strong>Cyber Security Enthusiast • Bug Bounty Hunter • Full Stack Developer</strong>
