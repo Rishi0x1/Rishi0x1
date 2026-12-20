@@ -1,7 +1,7 @@
 <!-- Profile Header -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/network-still.svg">
-  <img src="./assets/network.svg" width="100%" alt="Hi, I'm Rishi Kumar Sah (@Rishi0x1)">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/penguin-still.svg">
+  <img src="./assets/penguin.svg" width="100%" alt="Hi, I'm Rishi Kumar Sah (@Rishi0x1)">
 </picture>
 
 <p align="center">
