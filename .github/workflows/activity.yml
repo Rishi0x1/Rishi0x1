@@ -22,9 +22,9 @@ jobs:
         run: |
           git fetch origin activity
           git worktree add --detach ../graphics FETCH_HEAD
-          cp streak.svg streak-still.svg ../graphics/
+          cp aurora.svg aurora-still.svg ../graphics/
           cd ../graphics
-          git add streak.svg streak-still.svg
+          git add aurora.svg aurora-still.svg
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity'
           git push origin HEAD:activity
