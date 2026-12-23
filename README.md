@@ -13,18 +13,6 @@
 
 I build web apps and study how they break. My favorite way to learn security is to write a feature twice, then test what changes when I fix the bug.
 
-## Featured projects
-
-**[Cobweb Market](https://github.com/Rishi0x1/Cobweb-market)** &nbsp; · &nbsp; Web security lab
-
-An online store with **11 security challenges**. Switch each feature between vulnerable and secure modes, compare the code, and test the fix in a private lab.
-
-[View the challenges](https://github.com/Rishi0x1/Cobweb-market/blob/main/docs/screenshots/challenges.png) · [Run locally](https://github.com/Rishi0x1/Cobweb-market#quick-start)
-
-**[Terminal portfolio](https://rishi0x1.github.io/)** &nbsp; · &nbsp; Interactive website
-
-Explore my projects from a browser terminal. Type `help` to see the commands or [browse the source](https://github.com/Rishi0x1/Rishi0x1.github.io).
-
 ## GitHub activity
 
 <picture>
