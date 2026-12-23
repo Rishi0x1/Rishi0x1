@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Read contribution totals
         env:
           GH_TOKEN: ${{ github.token }}
@@ -22,9 +22,9 @@ jobs:
         run: |
           git fetch origin activity
           git worktree add --detach ../graphics FETCH_HEAD
-          cp activity.svg activity-still.svg ../graphics/
+          cp streak-pulse.svg activity-still.svg ../graphics/
           cd ../graphics
-          git add activity.svg activity-still.svg
+          git add streak-pulse.svg activity-still.svg
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity'
           git push origin HEAD:activity
