@@ -1,16 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="930" height="366" viewBox="0 0 620 244">
-<rect x=".6" y=".6" width="618.8" height="242.8" rx="6" fill="#1a1b27" stroke="#e5e7eb"/>
-<path d="M207 34v179M413 34v179" stroke="#b6b6bd"/>
-<path d="M294 41a50 50 0 1 0 32 0" fill="none" stroke="#70a5ff" stroke-width="6"/>
-<path fill="#70a5ff" fill-rule="evenodd" d="M311 24c2 13-7 14-7 6-10 15 1 24 9 21 10-3 9-19-2-27z M315 37c-2 5-10 3-9 8 1 5 12 4 9-8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="366" viewBox="0 0 620 244"><defs>
+<linearGradient id="arc" x2=".75" y2="1"><stop stop-color="#61ffdc"/><stop offset=".49" stop-color="#57b6ff"/><stop offset="1" stop-color="#b687ff"/></linearGradient>
+<linearGradient id="heat" x2="0" y2="1"><stop stop-color="#ffe7a1"/><stop offset=".45" stop-color="#ff9464"/><stop offset="1" stop-color="#ff526d"/></linearGradient>
+<radialGradient id="night"><stop stop-color="#282049"/><stop offset=".62" stop-color="#111934"/><stop offset="1" stop-color="#090f20"/></radialGradient>
+<filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#708abd" opacity=".23"/></pattern>
+<path id="flame" d="M310 52C290 51 296 33 301 29Q301 36 305 36C313 30 307 24 311 17Q324 28 319 39Q323 37 324 32C329 45 320 52 310 52"/>
+</defs>
+<rect x="1" y="1" width="618" height="242" rx="15" fill="url(#night)" stroke="#374f75"/>
+<rect width="620" height="244" rx="15" fill="url(#dots)"/>
+<g stroke="url(#arc)" fill="none">
+<rect x="1" y="1" width="618" height="242" rx="15" pathLength="1000" class="rim" stroke-width="2" stroke-dasharray="85 415"/>
+<circle cx="310" cy="91" r="50" stroke-width="10" opacity=".5" filter="url(#halo)"/>
+<circle cx="310" cy="91" r="50" stroke-width="4"/>
+<circle class="shock" cx="310" cy="91" r="50" opacity="0"/>
+</g>
+<path d="M207 61V194M413 61V194" stroke="#364262"/>
+<circle class="ticks" cx="310" cy="91" r="59" fill="none" stroke="#96bcff" opacity=".65" stroke-width="4" stroke-dasharray="1 6.72"/>
+<g transform="">
+    <g fill="none" stroke-linecap="round">
+      <path id="wire0" d="M33 50H142L166 26H221L260 65" stroke="#364e74"/>
+      <path class="charge" pathLength="100" stroke-dasharray="22 120" stroke-dashoffset="100" stroke="#7affeb" stroke-width="2" d="M33 50H142L166 26H221L260 65"/>
+    </g>
+    <circle cx="33" cy="50" r="3" fill="#63e4dc"/>
+    <circle cx="166" cy="26" r="2" fill="#a69aff"/>
+    <circle cx="207" cy="108" r="3" fill="#779de5"/>
+    </g>
+<g transform="translate(620 0) scale(-1 1)">
+    <g fill="none" stroke-linecap="round">
+      <path id="wire1" d="M33 50H142L166 26H221L260 65" stroke="#364e74"/>
+      <path class="charge" pathLength="100" stroke-dasharray="22 120" stroke-dashoffset="100" stroke="#7affeb" stroke-width="2" d="M33 50H142L166 26H221L260 65"/>
+    </g>
+    <circle cx="33" cy="50" r="3" fill="#63e4dc"/>
+    <circle cx="166" cy="26" r="2" fill="#a69aff"/>
+    <circle cx="207" cy="108" r="3" fill="#779de5"/>
+    </g>
+<g class="orbit">
+<g transform="rotate(0 310 91)" fill="#79ffed">
+<circle cx="360" cy="91" r="4.0" opacity="1.0" transform="rotate(0 310 91)"/>
+<circle cx="360" cy="91" r="3.77" opacity="0.9359999999999999" transform="rotate(-4 310 91)"/>
+<circle cx="360" cy="91" r="3.54" opacity="0.872" transform="rotate(-8 310 91)"/>
+<circle cx="360" cy="91" r="3.31" opacity="0.808" transform="rotate(-12 310 91)"/>
+<circle cx="360" cy="91" r="3.08" opacity="0.744" transform="rotate(-16 310 91)"/>
+<circle cx="360" cy="91" r="2.8499999999999996" opacity="0.6799999999999999" transform="rotate(-20 310 91)"/>
+<circle cx="360" cy="91" r="2.62" opacity="0.616" transform="rotate(-24 310 91)"/>
+<circle cx="360" cy="91" r="2.3899999999999997" opacity="0.552" transform="rotate(-28 310 91)"/>
+<circle cx="360" cy="91" r="2.16" opacity="0.488" transform="rotate(-32 310 91)"/>
+<circle cx="360" cy="91" r="1.9299999999999997" opacity="0.42399999999999993" transform="rotate(-36 310 91)"/>
+<circle cx="360" cy="91" r="1.6999999999999997" opacity="0.36" transform="rotate(-40 310 91)"/>
+<circle cx="360" cy="91" r="1.4699999999999998" opacity="0.29600000000000004" transform="rotate(-44 310 91)"/>
+<circle cx="360" cy="91" r="1.2399999999999998" opacity="0.23199999999999998" transform="rotate(-48 310 91)"/>
+<circle cx="360" cy="91" r="1.0099999999999998" opacity="0.16799999999999993" transform="rotate(-52 310 91)"/>
+<circle cx="360" cy="91" r="0.7799999999999998" opacity="0.10399999999999998" transform="rotate(-56 310 91)"/>
+<circle cx="360" cy="91" r="7" filter="url(#halo)"/><circle cx="360" cy="91" r="3.5" fill="white"/></g>
+<g transform="rotate(180 310 91)" fill="#d1aaff">
+<circle cx="360" cy="91" r="4.0" opacity="1.0" transform="rotate(0 310 91)"/>
+<circle cx="360" cy="91" r="3.77" opacity="0.9359999999999999" transform="rotate(-4 310 91)"/>
+<circle cx="360" cy="91" r="3.54" opacity="0.872" transform="rotate(-8 310 91)"/>
+<circle cx="360" cy="91" r="3.31" opacity="0.808" transform="rotate(-12 310 91)"/>
+<circle cx="360" cy="91" r="3.08" opacity="0.744" transform="rotate(-16 310 91)"/>
+<circle cx="360" cy="91" r="2.8499999999999996" opacity="0.6799999999999999" transform="rotate(-20 310 91)"/>
+<circle cx="360" cy="91" r="2.62" opacity="0.616" transform="rotate(-24 310 91)"/>
+<circle cx="360" cy="91" r="2.3899999999999997" opacity="0.552" transform="rotate(-28 310 91)"/>
+<circle cx="360" cy="91" r="2.16" opacity="0.488" transform="rotate(-32 310 91)"/>
+<circle cx="360" cy="91" r="1.9299999999999997" opacity="0.42399999999999993" transform="rotate(-36 310 91)"/>
+<circle cx="360" cy="91" r="1.6999999999999997" opacity="0.36" transform="rotate(-40 310 91)"/>
+<circle cx="360" cy="91" r="1.4699999999999998" opacity="0.29600000000000004" transform="rotate(-44 310 91)"/>
+<circle cx="360" cy="91" r="1.2399999999999998" opacity="0.23199999999999998" transform="rotate(-48 310 91)"/>
+<circle cx="360" cy="91" r="1.0099999999999998" opacity="0.16799999999999993" transform="rotate(-52 310 91)"/>
+<circle cx="360" cy="91" r="0.7799999999999998" opacity="0.10399999999999998" transform="rotate(-56 310 91)"/>
+<circle cx="360" cy="91" r="7" filter="url(#halo)"/><circle cx="360" cy="91" r="3.5" fill="white"/></g>
+</g>
+<circle cx="310" cy="37" r="19" fill="#131a36"/>
+<g class="fire">
+<use href="#flame" fill="#ff6845" opacity=".55" filter="url(#halo)"/>
+<use href="#flame" fill="url(#heat)"/>
+<path fill="#fff2bd" d="M310 51Q301 47 309 40L313 34Q324 47 310 51"/>
+</g>
+<circle class="spark" style="animation-delay:-0.0s" cx="300" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
+<circle class="spark" style="animation-delay:-0.31s" cx="314" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
+<circle class="spark" style="animation-delay:-0.62s" cx="319" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
+<circle class="spark" style="animation-delay:-0.9299999999999999s" cx="306" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
+<circle class="spark" style="animation-delay:-1.24s" cx="294" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
+<circle class="spark" style="animation-delay:-1.55s" cx="324" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
 <g text-anchor="middle" font-family="Arial,sans-serif">
-<text x="104" y="100" font-weight="700" font-size="35" fill="#70a5ff">66</text>
-<text x="104" y="145" font-weight="400" font-size="18" fill="#70a5ff">Total Contributions</text>
-<text x="104" y="183" font-size="14" fill="#38daca">Dec 23, 2024 – Present</text>
-<text x="310" y="100" font-weight="700" font-size="35" fill="#bf91f3">4</text>
-<text x="310" y="175" font-weight="700" font-size="18" fill="#bf91f3">Current Streak</text>
-<text x="310" y="208" font-size="14" fill="#38daca">Dec 20 – Dec 23</text>
-<text x="516" y="100" font-weight="700" font-size="35" fill="#70a5ff">4</text>
-<text x="516" y="145" font-weight="400" font-size="18" fill="#70a5ff">Longest Streak</text>
-<text x="516" y="183" font-size="14" fill="#38daca">Dec 20 – Dec 23</text>
+<text class="value " x="104" y="104" font-weight="700" font-size="38" fill="#83bdff">66</text>
+<text x="104" y="145" font-weight="600" font-size="17" fill="#83bdff">Total Contributions</text>
+<text x="104" y="179" font-size="14" fill="#69eada">Dec 23, 2024 – Present</text>
+<text class="value core" x="310" y="104" font-weight="700" font-size="38" fill="#ccacff">4</text>
+<text x="310" y="179" font-weight="600" font-size="17" fill="#ccacff">Current Streak</text>
+<text x="310" y="210" font-size="14" fill="#69eada">Dec 20 – Dec 23</text>
+<text class="value " x="516" y="104" font-weight="700" font-size="38" fill="#83bdff">4</text>
+<text x="516" y="145" font-weight="600" font-size="17" fill="#83bdff">Longest Streak</text>
+<text x="516" y="179" font-size="14" fill="#69eada">Dec 20 – Dec 23</text>
 </g></svg>
