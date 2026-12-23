@@ -1,0 +1,30 @@
+name: Refresh profile activity
+on:
+  schedule:
+    - cron: '27 1,13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: profile-activity
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read contribution totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/activity.py
+      - name: Publish only the two graphics
+        run: |
+          git fetch origin activity
+          git worktree add --detach ../graphics FETCH_HEAD
+          cp activity.svg activity-still.svg ../graphics/
+          cd ../graphics
+          git add activity.svg activity-still.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity'
+          git push origin HEAD:activity

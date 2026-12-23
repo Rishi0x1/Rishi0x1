@@ -5,34 +5,42 @@
 </picture>
 
 <p align="center">
-  <strong>Cyber Security Enthusiast • Bug Bounty Hunter • Full Stack Developer</strong>
+  <strong>Web Security &nbsp; / &nbsp; Full-Stack Development</strong><br>
+  <a href="https://rishi0x1.github.io/">Portfolio</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/rishi0x1/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Rishi0x1?tab=repositories">Repositories</a>
 </p>
 
+I build web apps and study how they break. My favorite way to learn security is to write a feature twice, then test what changes when I fix the bug.
 
+## Featured projects
 
----
+**[Cobweb Market](https://github.com/Rishi0x1/Cobweb-market)** &nbsp; · &nbsp; Web security lab
 
-##  About Me
+An online store with **11 security challenges**. Switch each feature between vulnerable and secure modes, compare the code, and test the fix in a private lab.
 
-I'm a **first-year college student** interested in understanding how technology works, how applications can be built, and how they can be secured.
+[View the challenges](https://github.com/Rishi0x1/Cobweb-market/blob/main/docs/screenshots/challenges.png) · [Run locally](https://github.com/Rishi0x1/Cobweb-market#quick-start)
 
-My main areas of interest are:
+**[Terminal portfolio](https://rishi0x1.github.io/)** &nbsp; · &nbsp; Interactive website
 
--  **Cyber Security & Web Security**
--  **Bug Bounty Hunting**
--  **Full Stack Development**
--  **Linux & Networking**
--  **Ethical Hacking**
+Explore my projects from a browser terminal. Type `help` to see the commands or [browse the source](https://github.com/Rishi0x1/Rishi0x1.github.io).
 
-I enjoy learning through **hands on projects, security labs, CTFs, and experimentation**.  
-Currently, I'm focused on improving my development skills while building a strong foundation in cybersecurity.
+## GitHub activity
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity-still.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity.svg" alt="GitHub contributions, commits, current and best contribution streaks, and daily activity over 12 weeks">
+</picture>
 
----
+[Recent commits](https://github.com/search?q=author%3ARishi0x1&type=commits) · [Contribution history](https://github.com/Rishi0x1?tab=overview#js-contribution-activity-description)
 
-##  What I'm Currently Learning
+## Skills & tools
 
-<p> <img src="https://skillicons.dev/icons?i=c,java,python" />
- <img src="https://skillicons.dev/icons?i=html,css,javascript" /> 
- <img src="https://skillicons.dev/icons?i=mysql,git,github,linux" /> </p>
- <p> <img src="https://img.shields.io/badge/Web%20Security-111827?style=for-the-badge&logo=hackthebox&logoColor=9FEF00" /> <img src="https://img.shields.io/badge/Ethical%20Hacking-111827?style=for-the-badge&logo=kalilinux&logoColor=557C94" /> <img src="https://img.shields.io/badge/Bug%20Bounty-111827?style=for-the-badge&logo=bugcrowd&logoColor=F26822" /> </p>
+| Area | Technologies |
+| --- | --- |
+| Languages | JavaScript, Python, C, Java |
+| Web | HTML, CSS, Node.js, Express |
+| Data | SQLite, MySQL |
+| Tools | Linux, Git, GitHub, Docker |
+
+I'm especially interested in **bug bounty hunting**, Linux networking, and web security CTFs.
