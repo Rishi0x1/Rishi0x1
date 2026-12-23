@@ -13,6 +13,50 @@
 
 I build web apps and study how they break. My favorite way to learn security is to write a feature twice, then test what changes when I fix the bug.
 
+## Technical Skills & Tools
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="middle" width="340">
+      <h3>Languages</h3>
+      <img src="https://skillicons.dev/icons?i=c,java,python,js" width="247" alt="C, Java, Python, JavaScript">
+      <br><br>
+    </td>
+    <td align="center" valign="middle" width="340">
+      <h3>Frontend</h3>
+      <img src="https://skillicons.dev/icons?i=html,css" width="119" alt="HTML, CSS">
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="340">
+      <h3>Backend</h3>
+      <img src="https://skillicons.dev/icons?i=nodejs,express" width="119" alt="Node.js, Express">
+      <br><br>
+    </td>
+    <td align="center" valign="middle" width="340">
+      <h3>Databases</h3>
+      <img src="https://skillicons.dev/icons?i=mysql,sqlite" width="119" alt="MySQL, SQLite">
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="340">
+      <h3>DevOps &amp; Tools</h3>
+      <img src="https://skillicons.dev/icons?i=linux,git,github,docker" width="247" alt="Linux, Git, GitHub, Docker">
+      <br><br>
+    </td>
+    <td align="center" valign="middle" width="340">
+      <h3>Security Interests</h3>
+      <code>Web Security</code> <code>CTFs</code><br><br>
+      <code>Bug Bounty</code> <code>Linux Networking</code>
+      <br><br>
+    </td>
+  </tr>
+</table>
+</div>
+
 ## GitHub activity
 
 <picture>
@@ -21,14 +65,3 @@ I build web apps and study how they break. My favorite way to learn security is 
 </picture>
 
 [Contribution history](https://github.com/Rishi0x1?tab=overview#js-contribution-activity-description)
-
-## Skills & tools
-
-| Area | Technologies |
-| --- | --- |
-| Languages | JavaScript, Python, C, Java |
-| Web | HTML, CSS, Node.js, Express |
-| Data | SQLite, MySQL |
-| Tools | Linux, Git, GitHub, Docker |
-
-I'm especially interested in **bug bounty hunting**, Linux networking, and web security CTFs.
