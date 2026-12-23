@@ -59,9 +59,4 @@ I build web apps and study how they break. My favorite way to learn security is 
 
 ## GitHub activity
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity-still.svg?v=totals2">
-  <img width="100%" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity.svg?v=totals2" alt="Total GitHub contributions, contributions over 365 days, current and best yearly streaks, and daily activity over 12 weeks">
-</picture>
-
-[Contribution history](https://github.com/Rishi0x1?tab=overview#js-contribution-activity-description)
+<img width="100%" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity.svg?v=streak3" alt="Total Contributions, Current Streak and Longest Streak">

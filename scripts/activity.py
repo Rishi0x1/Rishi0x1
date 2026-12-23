@@ -1,75 +1,75 @@
-"""Render GitHub's public contribution calendar as a self-contained profile graphic."""
-from datetime import date, timedelta, datetime, timezone
-from itertools import groupby
+"""Render lifetime GitHub contribution streaks using public calendar dates."""
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
-import subprocess
 import json
+import subprocess
+
+
+def user(fields):
+    query = '{user(login:"Rishi0x1") {' + fields + '}}'
+    response = subprocess.check_output(['gh', 'api', 'graphql', '-f', 'query='+query])
+    return json.loads(response)['data']['user']
+
 
 today = datetime.now(timezone.utc).date()
-start = today - timedelta(days=364)
-query = """query($from: DateTime!, $to: DateTime!) {
-  user(login:"Rishi0x1") {
-    contributionsCollection(from:$from, to:$to) {
-      contributionYears totalPullRequestContributions totalIssueContributions
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
-    }
-  }
-}"""
-response = subprocess.check_output([
-    'gh', 'api', 'graphql', '-f', 'query='+query,
-    '-f', f'from={start}T00:00:00Z', '-f', f'to={today}T23:59:59Z'])
-stats = json.loads(response)['data']['user']['contributionsCollection']
-calendar = stats['contributionCalendar']['weeks']
-days = {date.fromisoformat(d['date']):d['contributionCount']
-        for week in calendar for d in week['contributionDays']}
-counts = [days[start+timedelta(days=i)] for i in range(365)]
-runs = [len(list(g)) for active,g in groupby(counts, bool) if active]
-streak = runs[-1] if any(counts[-2:]) else 0
-# GitHub limits each contribution query to one year. Sum disjoint calendar years.
-fields = []
-for year in sorted(set(stats['contributionYears']) | {today.year}):
+account = user('createdAt contributionsCollection { contributionYears }')
+created = date.fromisoformat(account['createdAt'][:10])
+years = set(account['contributionsCollection']['contributionYears']) | {today.year}
+active = {}
+for year in sorted(years):
     end = min(today, date(year, 12, 31))
-    fields.append(
-        f'y{year}: contributionsCollection(from:"{year}-01-01T00:00:00Z", '
-        f'to:"{end}T23:59:59Z") {{ contributionCalendar {{ totalContributions }} }}')
-history = '{user(login:"Rishi0x1") {' + ' '.join(fields) + '}}'
-years = json.loads(subprocess.check_output([
-    'gh', 'api', 'graphql', '-f', 'query='+history]))['data']['user']
-total = sum(y['contributionCalendar']['totalContributions'] for y in years.values())
-labels = [('Total contributions',total),('Last 365 days',sum(counts)),
-          ('Current streak',streak),('Best in 365 days',max(runs,default=0))]
-mint, lilac, white, gray = '#67f5da','#c0abff','#f1f7ff','#aec5de'
-svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344">',
-       '<title>All-time and yearly GitHub contributions</title>',
-       '<rect width="960" height="344" rx="18" fill="#080e1d"/>']
-def text(x,y,value,color,size=20,font="monospace"):
-    svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="{font}">{value}</text>')
-text(32,40,'~/activity  ❯  contributions',mint)
-text(790,40,today.strftime('%d %b %Y'),gray,17)
-for i,(title,n) in enumerate(labels):
-    x=32+i*232
-    text(x,104,n,white if i<2 else lilac,46)
-    if i>=2:
-        text(x+len(str(n))*28+8,104,'day' if n==1 else 'days',lilac)
-    text(x,135,title,gray,22,'Arial,sans-serif')
-text(32,192,'Daily contributions · 12 weeks',white,22,'Arial,sans-serif')
-text(525,192,f"{stats['totalPullRequestContributions']} PRs  ·  {stats['totalIssueContributions']} issues  ·  {sum(map(bool,counts[-84:]))} active days",gray,17)
-# Each column is one day. Quiet days retain a visible baseline.
-positions=[]
-for i,n in enumerate(counts[-84:]):
-    x=35+i*10.7
-    h=4+86*(n/max(1,max(counts[-84:])))**.5
-    color=mint if n else '#273850'
-    svg.append(f'<rect x="{x:.1f}" y="{302-h:.1f}" width="7" height="{h:.1f}" rx="3" fill="{color}"/>')
-    positions.append(f'{x+3.5:.1f} {294-h:.1f}')
-for j in range(7):
-    text(32+128.4*j,330,(today-timedelta(days=83-12*j)).strftime('%b %d'),gray,15)
-Path('activity-still.svg').write_text('\n'.join(svg+['</svg>']))
-# A small pixel snake follows the daily totals.
-path='M'+' L'.join(positions)
-svg.append('<g fill="#b99aff"><style>@media (prefers-reduced-motion:reduce){g{display:none}}</style>')
-for i in reversed(range(7)):
-    eye='<circle cx="2" cy="-1" r="1.6" fill="#080e1d"/>' if not i else ''
-    svg.append(f'<g opacity="{1-i*.1:.1f}"><rect x="-4" y="-4" width="9" height="9" rx="3"/>{eye}<animateMotion dur="18s" begin="-{18-i*.07:.2f}s" calcMode="linear" repeatCount="indefinite" path="{path}"/></g>')
-Path('activity.svg').write_text('\n'.join(svg+['</g></svg>']))
-print(labels)
+    data = user(f'contributionsCollection(from:"{year}-01-01T00:00:00Z", '
+                f'to:"{end}T23:59:59Z") '
+                '{ contributionCalendar { weeks { contributionDays { date contributionCount } } } }')
+    for week in data['contributionsCollection']['contributionCalendar']['weeks']:
+        for day in week['contributionDays']:
+            d = date.fromisoformat(day['date'])
+            if d.year == year and d <= today and day['contributionCount']:
+                active[d] = day['contributionCount']
+
+# Group consecutive dates across calendar years. Today can still be in progress.
+runs = []
+for d in sorted(active):
+    if runs and d == runs[-1][-1] + timedelta(days=1):
+        runs[-1].append(d)
+    else:
+        runs.append([d])
+current = runs[-1] if runs and runs[-1][-1] >= today - timedelta(days=1) else []
+longest = max(runs, key=len, default=[])
+
+
+def span(run):
+    if not run:
+        return today.strftime('%b %-d')
+    first, last = run[0], run[-1]
+    fmt = '%b %-d' if first.year == today.year else '%b %-d, %Y'
+    if first == last:
+        return first.strftime(fmt)
+    if first.year != last.year:
+        return first.strftime('%b %-d, %y') + ' – ' + last.strftime('%b %-d, %y')
+    return first.strftime('%b %-d') + ' – ' + last.strftime(fmt)
+
+
+total = sum(active.values())
+blue, purple, teal = '#70a5ff', '#bf91f3', '#38daca'
+card = ['''<svg xmlns="http://www.w3.org/2000/svg" width="930" height="366" viewBox="0 0 620 244">
+<rect x=".6" y=".6" width="618.8" height="242.8" rx="6" fill="#1a1b27" stroke="#e5e7eb"/>
+<path d="M207 34v179M413 34v179" stroke="#b6b6bd"/>
+<path d="M294 41a50 50 0 1 0 32 0" fill="none" stroke="#70a5ff" stroke-width="6"/>
+<path fill="#70a5ff" fill-rule="evenodd" d="M311 24c2 13-7 14-7 6-10 15 1 24 9 21 10-3 9-19-2-27z M315 37c-2 5-10 3-9 8 1 5 12 4 9-8z"/>
+<g text-anchor="middle" font-family="Arial,sans-serif">''']
+columns = [
+    ('Total Contributions', f'{total:,}', created.strftime('%b %-d, %Y')+' – Present'),
+    ('Current Streak', len(current), span(current)),
+    ('Longest Streak', len(longest), span(longest)),
+]
+for i, (label, value, dates) in enumerate(columns):
+    x = 104 + 206*i
+    color = purple if i == 1 else blue
+    card.append(f'<text x="{x}" y="100" font-weight="700" font-size="35" fill="{color}">{value}</text>')
+    card.append(f'<text x="{x}" y="{175 if i==1 else 145}" font-weight="{700 if i==1 else 400}" font-size="18" fill="{color}">{label}</text>')
+    card.append(f'<text x="{x}" y="{208 if i==1 else 183}" font-size="14" fill="{teal}">{dates}</text>')
+card.append('</g></svg>')
+for name in ('activity.svg', 'activity-still.svg'):
+    Path(name).write_text('\n'.join(card))
+print(columns)
