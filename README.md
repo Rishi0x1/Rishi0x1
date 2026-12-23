@@ -31,8 +31,8 @@ I build web apps and study how they break. My favorite way to learn security is 
   </tr>
   <tr>
     <td align="center" valign="middle" width="340">
-      <h3>Backend</h3>
-      <img src="https://skillicons.dev/icons?i=nodejs,express" width="119" alt="Node.js, Express">
+      <h3>DevOps &amp; Tools</h3>
+      <img src="https://skillicons.dev/icons?i=linux,git,github,docker" width="247" alt="Linux, Git, GitHub, Docker">
       <br><br>
     </td>
     <td align="center" valign="middle" width="340">
@@ -42,14 +42,9 @@ I build web apps and study how they break. My favorite way to learn security is 
     </td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="340">
-      <h3>DevOps &amp; Tools</h3>
-      <img src="https://skillicons.dev/icons?i=linux,git,github,docker" width="247" alt="Linux, Git, GitHub, Docker">
-      <br><br>
-    </td>
-    <td align="center" valign="middle" width="340">
+    <td align="center" valign="middle" colspan="2">
       <h3>Security Interests</h3>
-      <code>Web Security</code> <code>CTFs</code><br><br>
+      <code>Web Security</code> <code>CTFs</code>
       <code>Bug Bounty</code> <code>Linux Networking</code>
       <br><br>
     </td>
@@ -61,7 +56,7 @@ I build web apps and study how they break. My favorite way to learn security is 
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/streak-still.svg?v=ice">
-    <img width="520" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/streak.svg?v=ice" alt="Total Contributions, Current Streak and Longest Streak">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/streak-still.svg?v=ice-blue-2">
+    <img width="520" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/streak.svg?v=ice-blue-2" alt="Total Contributions, Current Streak and Longest Streak">
   </picture>
 </p>
