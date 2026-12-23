@@ -109,7 +109,7 @@
 <circle class="spark" style="animation-delay:-1.24s" cx="294" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
 <circle class="spark" style="animation-delay:-1.55s" cx="324" cy="32" r="1.5" fill="#ffd089" opacity="0"/>
 <g text-anchor="middle" font-family="Arial,sans-serif">
-<text class="value " x="104" y="104" font-weight="700" font-size="38" fill="#83bdff">66</text>
+<text class="value " x="104" y="104" font-weight="700" font-size="38" fill="#83bdff">67</text>
 <text x="104" y="145" font-weight="600" font-size="17" fill="#83bdff">Total Contributions</text>
 <text x="104" y="179" font-size="14" fill="#69eada">Dec 23, 2024 – Present</text>
 <text class="value core" x="310" y="104" font-weight="700" font-size="38" fill="#ccacff">4</text>
