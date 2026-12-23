@@ -63,17 +63,17 @@ motion = """<style>
 @keyframes breathe {0%,100% {opacity:.58} 50% {opacity:1}}
 </style>"""
 header = '<svg xmlns="http://www.w3.org/2000/svg" width="930" height="300" viewBox="0 0 620 200">'
-card = ['''<rect x=".6" y=".6" width="618.8" height="198.8" rx="14" fill="#0e1524" stroke="#2a3548"/>
-<path d="M207 40v120M413 40v120" stroke="#2b364a"/>
-<path id="ring" d="M296 32a40 40 0 1 0 28 0" fill="none" stroke="#71e5d0" stroke-width="3" stroke-linecap="round"/>
-<path fill="#71e5d0" fill-rule="evenodd" d="M311 15c2 12-6 12-7 6-9 13 0 21 8 19 11-3 9-17-1-25z M315 27c-2 5-9 3-9 8 1 5 12 4 9-8z"/>
+card = ['''<rect x=".6" y=".6" width="618.8" height="198.8" rx="14" fill="#101318" stroke="#30363f"/>
+<path d="M207 40v120M413 40v120" stroke="#2b3039"/>
+<path id="ring" d="M296 32a40 40 0 1 0 28 0" fill="none" stroke="#669eff" stroke-width="3" stroke-linecap="round"/>
+<path fill="#a8b5ff" fill-rule="evenodd" d="M311 15c2 12-6 12-7 6-9 13 0 21 8 19 11-3 9-17-1-25z M315 27c-2 5-9 3-9 8 1 5 12 4 9-8z"/>
 <g text-anchor="middle" font-family="-apple-system,Segoe UI,Arial,sans-serif">''']
 for i, (label, value, dates) in enumerate(columns):
     x = 104 + 206*i
-    color = '#71e5d0' if i == 1 else '#eff4fc'
+    color = '#83baff' if i == 1 else '#f1f5fb'
     card.append(f'<text x="{x}" y="82" font-size="36" font-weight="600" fill="{color}">{value}</text>')
     card.append(f'<text x="{x}" y="139" font-size="17" font-weight="600" fill="{color}">{label}</text>')
-    card.append(f'<text x="{x}" y="165" font-size="14" fill="#a4b4ca">{dates}</text>')
+    card.append(f'<text x="{x}" y="165" font-size="14" fill="#aab3c1">{dates}</text>')
 card.append('</g></svg>')
 for name, style in [('streak.svg', motion), ('streak-still.svg', '')]:
     Path(name).write_text(header + style + '\n'.join(card))
