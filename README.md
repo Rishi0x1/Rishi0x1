@@ -28,11 +28,11 @@ Explore my projects from a browser terminal. Type `help` to see the commands or 
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity-still.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity.svg" alt="Total GitHub contributions, contributions over 365 days, current and best yearly streaks, and daily activity over 12 weeks">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity-still.svg?v=totals2">
+  <img width="100%" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/activity/activity.svg?v=totals2" alt="Total GitHub contributions, contributions over 365 days, current and best yearly streaks, and daily activity over 12 weeks">
 </picture>
 
-[Recent commits](https://github.com/search?q=author%3ARishi0x1&type=commits) · [Contribution history](https://github.com/Rishi0x1?tab=overview#js-contribution-activity-description)
+[Contribution history](https://github.com/Rishi0x1?tab=overview#js-contribution-activity-description)
 
 ## Skills & tools
 
