@@ -10,7 +10,7 @@ start = today - timedelta(days=364)
 query = """query($from: DateTime!, $to: DateTime!) {
   user(login:"Rishi0x1") {
     contributionsCollection(from:$from, to:$to) {
-      totalCommitContributions totalPullRequestContributions totalIssueContributions
+      contributionYears totalPullRequestContributions totalIssueContributions
       contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
@@ -25,15 +25,26 @@ days = {date.fromisoformat(d['date']):d['contributionCount']
 counts = [days[start+timedelta(days=i)] for i in range(365)]
 runs = [len(list(g)) for active,g in groupby(counts, bool) if active]
 streak = runs[-1] if any(counts[-2:]) else 0
-labels = [('Contributions',sum(counts)),('Commits',stats['totalCommitContributions']),
-          ('Current streak',streak),('Best streak',max(runs,default=0))]
+# GitHub limits each contribution query to one year. Sum disjoint calendar years.
+fields = []
+for year in sorted(set(stats['contributionYears']) | {today.year}):
+    end = min(today, date(year, 12, 31))
+    fields.append(
+        f'y{year}: contributionsCollection(from:"{year}-01-01T00:00:00Z", '
+        f'to:"{end}T23:59:59Z") {{ contributionCalendar {{ totalContributions }} }}')
+history = '{user(login:"Rishi0x1") {' + ' '.join(fields) + '}}'
+years = json.loads(subprocess.check_output([
+    'gh', 'api', 'graphql', '-f', 'query='+history]))['data']['user']
+total = sum(y['contributionCalendar']['totalContributions'] for y in years.values())
+labels = [('Total contributions',total),('Last 365 days',sum(counts)),
+          ('Current streak',streak),('Best in 365 days',max(runs,default=0))]
 mint, lilac, white, gray = '#67f5da','#c0abff','#f1f7ff','#aec5de'
 svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344">',
-       '<title>GitHub activity over 365 days</title>',
+       '<title>All-time and yearly GitHub contributions</title>',
        '<rect width="960" height="344" rx="18" fill="#080e1d"/>']
 def text(x,y,value,color,size=20,font="monospace"):
     svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="{font}">{value}</text>')
-text(32,40,'~/activity  ❯  last 365 days',mint)
+text(32,40,'~/activity  ❯  contributions',mint)
 text(790,40,today.strftime('%d %b %Y'),gray,17)
 for i,(title,n) in enumerate(labels):
     x=32+i*232
