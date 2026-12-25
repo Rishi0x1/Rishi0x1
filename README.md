@@ -60,3 +60,14 @@ I build web apps and study how they break. My favorite way to learn security is 
     <img width="520" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/aurora.svg" alt="Total Contributions, Current Streak and Longest Streak">
   </picture>
 </p>
+
+## Open Source Contributions
+
+<!-- merged:start -->
+<table>
+<tr><th>Repository</th><th>Contribution</th><th>Merged</th></tr>
+<tr><td><a href="https://github.com/zerodha/kite-cli">zerodha/kite-cli</a></td><td><a href="https://github.com/zerodha/kite-cli/pull/97">#97</a> · Stop installation if a directory already exists at the Kite executable path</td><td>Dec 25, 2026</td></tr>
+</table>
+<!-- merged:end -->
+
+[View all merged contributions](https://github.com/search?q=author%3ARishi0x1+is%3Apr+is%3Amerged+is%3Apublic+-user%3ARishi0x1&type=pullrequests)

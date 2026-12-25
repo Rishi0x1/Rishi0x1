@@ -28,3 +28,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity'
           git push origin HEAD:activity
+      - name: Refresh public contributions when the list changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/merged.py
+          git add README.md
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update merged open source contributions'
+          git push origin HEAD:main
