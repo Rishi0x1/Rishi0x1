@@ -56,7 +56,7 @@ I build web apps and study how they break. My favorite way to learn security is 
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/aurora-still.svg">
-    <img width="520" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/aurora.svg" alt="Total Contributions, Current Streak and Longest Streak">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/aurora-still.svg?v=dec28-refresh">
+    <img width="520" src="https://raw.githubusercontent.com/Rishi0x1/Rishi0x1/refs/heads/activity/aurora.svg?v=dec28-refresh" alt="Total Contributions, Current Streak and Longest Streak">
   </picture>
 </p>
